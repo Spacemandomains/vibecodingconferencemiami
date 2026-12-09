@@ -59,7 +59,7 @@ export const Hero = () => {
             </div>
             
             <p className="text-xs text-gray-400 mb-6">
-              Beginner track included • Friendly room • No gatekeeping • Houston, TX • May 18–22, 2026
+              Beginner track included • Friendly room • No gatekeeping • Houston, TX • February 3–5, 2027 • Demo Day February 6
             </p>
 
             <div className="flex items-center gap-2">

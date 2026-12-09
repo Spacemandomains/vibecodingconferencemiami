@@ -33,7 +33,7 @@ export const AboutSection = () => {
           <h2 className="font-heading font-bold text-4xl mb-4">About the Vibe Coding Conference</h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="max-w-3xl mx-auto text-gray-600">
-            Experience the premier tech and coding conference in Houston, TX for 2026, powered by Replit. Join industry leaders for five days of cutting-edge technology, innovative workshops, and high-energy networking at Houston's most anticipated coding event.
+            Experience the premier tech and coding conference in Houston, TX for 2027, powered by Replit. Join industry leaders for three days of cutting-edge technology plus Demo Day, innovative workshops, and high-energy networking at Houston's most anticipated coding event.
           </p>
         </motion.div>
         
@@ -73,7 +73,7 @@ export const AboutSection = () => {
               <div className="p-8 lg:p-12 flex items-center">
                 <div>
                   <h3 className="font-heading font-bold text-3xl text-white mb-6">
-                    What to Expect at Vibe Coding Conference 2026
+                    What to Expect at Vibe Coding Conference 2027
                   </h3>
                   <ul className="space-y-4 text-gray-300">
                     {[
@@ -102,7 +102,7 @@ export const AboutSection = () => {
               <div className="hidden lg:block">
                 <img 
                   src="https://images.unsplash.com/photo-1515187029135-18ee286d815b" 
-                  alt="Vibe Coding Conference 2026 in Houston TX - Tech and Coding Event" 
+                  alt="Vibe Coding Conference 2027 in Houston TX - Tech and Coding Event" 
                   className="h-full w-full object-cover" 
                 />
               </div>

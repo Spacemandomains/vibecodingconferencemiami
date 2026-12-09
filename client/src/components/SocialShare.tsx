@@ -34,9 +34,9 @@ interface SocialShareProps {
 }
 
 export const SocialShare: React.FC<SocialShareProps> = ({
-  title = "Vibe Coding Conference 2026 | Houston, TX",
-  description = "Join the most vibrant tech event of 2026. Five days of coding, connection, and creativity in Houston, TX.",
-  hashtags = ["VibeCoding2026", "TechConference", "Houston"],
+  title = "Vibe Coding Conference 2027 | Houston, TX",
+  description = "Join the most vibrant tech event of 2027. Four days of coding, connection, and creativity in Houston, TX.",
+  hashtags = ["VibeCoding2027", "TechConference", "Houston"],
   className = "",
   variant = "outline",
   size = "default",
@@ -191,7 +191,7 @@ export const SocialShare: React.FC<SocialShareProps> = ({
           
           {showLabel && (
             <div className="text-xs text-gray-500 mt-2">
-              Help spread the word about Vibe Coding Conference 2026!
+              Help spread the word about Vibe Coding Conference 2027!
             </div>
           )}
         </div>

@@ -71,7 +71,7 @@ export default function Home() {
                     <div className="absolute inset-0 flex items-center justify-center p-8">
                       <div className="text-white text-center">
                         <h3 className="font-heading font-bold text-2xl mb-3">Secure Your Spot</h3>
-                        <p className="mb-4">Limited capacity event - don't miss out on the most vibrant coding conference of 2026!</p>
+                        <p className="mb-4">Limited capacity event - don't miss out on the most vibrant coding conference of 2027!</p>
                         <div className="flex flex-col space-y-3">
                           {[
                             { icon: "clock", text: "Free tickets to the conference" },

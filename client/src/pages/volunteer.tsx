@@ -91,7 +91,7 @@ export default function VolunteerPage() {
                     <CheckCircle className="h-16 w-16 text-green-600" />
                   </div>
                   <CardTitle className="text-2xl text-green-700">Application Submitted!</CardTitle>
-                  <CardDescription>Thank you for your interest in volunteering at Vibe Coding Conference 2026</CardDescription>
+                  <CardDescription>Thank you for your interest in volunteering at Vibe Coding Conference 2027</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6 pb-4">
                   <div className="space-y-4 text-center">
@@ -117,7 +117,7 @@ export default function VolunteerPage() {
                     <CardTitle className="text-2xl">Volunteer Application</CardTitle>
                   </div>
                   <CardDescription className="text-gray-300">
-                    Join our team of 20 volunteers for Vibe Coding Conference 2026!
+                    Join our team of 20 volunteers for Vibe Coding Conference 2027!
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">
@@ -170,7 +170,7 @@ export default function VolunteerPage() {
                         name="availability"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Availability During Conference (May 18-22, 2026)</FormLabel>
+                            <FormLabel>Availability During Conference (February 3-6, 2027)</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger>
@@ -178,9 +178,9 @@ export default function VolunteerPage() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="all-days">All 5 days (May 18-22)</SelectItem>
-                                <SelectItem value="weekdays">Weekdays only (May 18-20)</SelectItem>
-                                <SelectItem value="weekend">Weekend only (May 21-22)</SelectItem>
+                                <SelectItem value="all-days">All 4 days (Feb 3-6)</SelectItem>
+                                <SelectItem value="weekdays">Conference days only (Feb 3-5)</SelectItem>
+                                <SelectItem value="weekend">Demo Day only (Sat, Feb 6)</SelectItem>
                                 <SelectItem value="partial">Partial availability (specify below)</SelectItem>
                               </SelectContent>
                             </Select>
@@ -218,7 +218,7 @@ export default function VolunteerPage() {
                             <FormLabel>Why do you want to volunteer?</FormLabel>
                             <FormControl>
                               <Textarea 
-                                placeholder="Tell us why you're excited to be part of Vibe Coding Conference 2026..."
+                                placeholder="Tell us why you're excited to be part of Vibe Coding Conference 2027..."
                                 className="min-h-[100px]"
                                 {...field} 
                               />

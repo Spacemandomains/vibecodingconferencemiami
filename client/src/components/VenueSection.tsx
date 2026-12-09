@@ -17,7 +17,7 @@ export const VenueSection = () => {
           <h2 className="font-heading font-bold text-4xl mb-4">Houston, TX Venue</h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="max-w-2xl mx-auto text-gray-600">
-            Join us in the heart of Jersey Village, Houston for five days of coding, learning, and connection.
+            Join us in the heart of Jersey Village, Houston for three days of coding, learning, and connection — plus Demo Day on Saturday, February 6.
           </p>
         </motion.div>
         
@@ -48,7 +48,7 @@ export const VenueSection = () => {
                   "Easy access from Beltway 8 and Hwy 290",
                   "Dozens of restaurants and hotels nearby",
                   "30 minutes from George Bush Intercontinental Airport",
-                  "Great May weather: 75-85°F (24-29°C)"
+                  "Mild February weather: 50-65°F (10-18°C)"
                 ].map((item, index) => (
                   <li key={index} className="flex items-start">
                     <Check className="h-5 w-5 mr-2 text-[#4AE290]" />

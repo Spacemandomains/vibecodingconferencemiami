@@ -228,12 +228,12 @@ export default function Checkout() {
               <Card className="shadow-lg">
                 <CardHeader className="text-center bg-green-50 border-b">
                   <CardTitle className="text-2xl text-green-700">Payment Successful!</CardTitle>
-                  <CardDescription>Thank you for purchasing a ticket to Vibe Coding Conference 2026</CardDescription>
+                  <CardDescription>Thank you for purchasing a ticket to Vibe Coding Conference 2027</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6 pb-4">
                   <div className="space-y-4 text-center">
                     <p>Your ticket purchase has been confirmed. We've sent a receipt and ticket details to your email address.</p>
-                    <p className="font-medium">See you in Houston, TX on May 18-22, 2026!</p>
+                    <p className="font-medium">See you in Houston, TX on February 3-6, 2027!</p>
                     
                     <div className="pt-4">
                       <Button 
@@ -251,7 +251,7 @@ export default function Checkout() {
                 <CardHeader className="bg-[#231942] text-white">
                   <CardTitle>Complete Your Purchase</CardTitle>
                   <CardDescription className="text-gray-300">
-                    Secure your spot at Vibe Coding Conference 2026
+                    Secure your spot at Vibe Coding Conference 2027
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">

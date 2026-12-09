@@ -31,7 +31,7 @@ const SuccessModal = ({ isOpen, onClose }: SuccessModalProps) => {
             </motion.div>
             <h3 className="font-heading font-bold text-2xl mb-2">You're on the Waitlist!</h3>
             <p className="text-gray-600">
-              Thank you for joining the Vibe Coding Conference 2026 waitlist. We'll keep you updated with the latest news and your chance for free tickets and hotel stay.
+              Thank you for joining the Vibe Coding Conference 2027 waitlist. We'll keep you updated with the latest news and your chance for free tickets and hotel stay.
             </p>
           </div>
           <div className="border-t border-gray-200 pt-6">
@@ -68,7 +68,7 @@ const SuccessModal = ({ isOpen, onClose }: SuccessModalProps) => {
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span>Mark May 18-22, 2026 on your calendar</span>
+                <span>Mark February 3-6, 2027 on your calendar</span>
               </motion.li>
             </ul>
             <div className="flex flex-col gap-3">
@@ -83,9 +83,9 @@ const SuccessModal = ({ isOpen, onClose }: SuccessModalProps) => {
                   variant="outline"
                   size="sm"
                   className="w-full"
-                  title="I just joined the Vibe Coding Conference 2026 waitlist!"
-                  description="Join me for a chance to win free tickets and hotel stay at the most vibrant tech event of 2026. Five days of coding, connection, and creativity in Houston, TX."
-                  hashtags={["VibeCoding2026", "TechConference", "JoinTheWaitlist"]}
+                  title="I just joined the Vibe Coding Conference 2027 waitlist!"
+                  description="Join me for a chance to win free tickets and hotel stay at the most vibrant tech event of 2027. Four days of coding, connection, and creativity in Houston, TX."
+                  hashtags={["VibeCoding2027", "TechConference", "JoinTheWaitlist"]}
                   showLabel={true}
                 />
               </motion.div>

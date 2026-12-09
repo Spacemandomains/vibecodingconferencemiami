@@ -32,7 +32,7 @@ export const Footer = () => {
               </span>
             </div>
             <p className="text-gray-400 mb-4">
-              The most vibrant coding conference of 2026, bringing together developers, designers, and tech leaders in Houston, TX.
+              The most vibrant coding conference of 2027, bringing together developers, designers, and tech leaders in Houston, TX.
             </p>
             <div className="flex space-x-4">
               <FooterLink href="https://x.com/FounderWilfred">
@@ -66,7 +66,7 @@ export const Footer = () => {
         <div className="border-t border-gray-800 pt-8 mt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-gray-500 text-sm mb-4 md:mb-0">
-              © 2024-2026 Vibe Coding Conference. All rights reserved.
+              © 2024-2027 Vibe Coding Conference. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <FooterLink href="/privacy-policy" className="text-gray-500 hover:text-gray-300 text-sm">Privacy Policy</FooterLink>

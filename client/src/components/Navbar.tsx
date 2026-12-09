@@ -87,7 +87,7 @@ export const Navbar = () => {
             <div className="flex items-center space-x-2 cursor-pointer">
               <VibeLogo />
               <span className="font-heading font-bold text-xl md:text-2xl text-white">
-                VIBE<span className="text-primary">CODE</span> 2026
+                VIBE<span className="text-primary">CODE</span> 2027
               </span>
             </div>
           </Link>

@@ -74,7 +74,7 @@ export const OrganizerSection = () => {
             </div>
             <h3 className="font-heading font-bold text-2xl mb-4">We're Looking for 20 Volunteers!</h3>
             <p className="text-gray-300 mb-6">
-              Want to be part of something special? We're looking for 20 passionate volunteers to help make Vibe Coding Conference 2026 an unforgettable experience. Help with registration, guide attendees, assist speakers, and be at the heart of the action.
+              Want to be part of something special? We're looking for 20 passionate volunteers to help make Vibe Coding Conference 2027 an unforgettable experience. Help with registration, guide attendees, assist speakers, and be at the heart of the action.
             </p>
             <Link href="/volunteer">
               <Button 

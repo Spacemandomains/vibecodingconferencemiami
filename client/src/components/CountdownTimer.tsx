@@ -18,7 +18,7 @@ export const CountdownTimer = () => {
 
   useEffect(() => {
     const calculateTimeLeft = () => {
-      const conferenceDate = new Date("May 18, 2026 00:00:00").getTime();
+      const conferenceDate = new Date("February 3, 2027 09:00:00").getTime();
       const now = new Date().getTime();
       const difference = conferenceDate - now;
       

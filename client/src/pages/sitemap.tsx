@@ -10,10 +10,10 @@ export default function Sitemap() {
       <main className="flex-grow container mx-auto px-6 py-12">
         <div className="max-w-4xl mx-auto">
           <div className="mb-10">
-            <h1 className="font-heading font-bold text-4xl mb-4">Vibe Coding Conference 2026 | Complete Sitemap</h1>
+            <h1 className="font-heading font-bold text-4xl mb-4">Vibe Coding Conference 2027 | Complete Sitemap</h1>
             <div className="w-24 h-1 bg-primary mb-6"></div>
             <p className="text-gray-600">
-              Navigate through the Vibe Coding Conference website - Houston, TX's premier tech and coding event of 2026. This sitemap helps you discover all our content, from registration to merchandise.
+              Navigate through the Vibe Coding Conference website - Houston, TX's premier tech and coding event of 2027. This sitemap helps you discover all our content, from registration to merchandise.
             </p>
             <p className="text-gray-600 mt-2">
               This comprehensive guide to the Replit-powered Vibe Coding Conference connects you with all sections of our Houston tech event website.

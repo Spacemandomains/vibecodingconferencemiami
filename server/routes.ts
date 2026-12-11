@@ -90,13 +90,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.header('Content-Type', 'application/xml');
     res.send(xml);
   });
-  // Get available ticket types
+  // Get available ticket types (base rows only; never expose purchaser data)
   app.get("/api/tickets", async (_req, res) => {
     try {
-      const tickets = await storage.getAllTickets();
+      const all = await storage.getAllTickets();
+      const byType = new Map<string, (typeof all)[number]>();
+      for (const t of all) {
+        const existing = byType.get(t.type);
+        if (!existing || (existing.purchasedAt && !t.purchasedAt)) byType.set(t.type, t);
+      }
+      const tickets = Array.from(byType.values())
+        .sort((a, b) => a.id - b.id)
+        .map(({ stripePaymentId, purchaserName, purchaserEmail, purchasedAt, ...rest }) => rest);
       res.json(tickets);
     } catch (error) {
       res.status(500).json({ message: "Error fetching tickets" });
+    }
+  });
+
+  // Founding 25: how many Founding Builder passes have actually sold (count only)
+  app.get("/api/tickets/founding-count", async (_req, res) => {
+    try {
+      const all = await storage.getAllTickets();
+      const sold = all.filter((t) => t.type === "developer" && t.purchasedAt).length;
+      res.json({ sold, cap: 25, remaining: Math.max(0, 25 - sold) });
+    } catch (error) {
+      res.status(500).json({ message: "Error counting founding tickets" });
     }
   });
 
@@ -171,8 +190,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "Ticket type not found" });
       }
       
-      const ticket = ticketsByType[0];
-      
+      const ticket = ticketsByType.find((t) => !t.purchasedAt) ?? ticketsByType[0];
+
+      // Founding 25 cap: first 25 Founding Builder passes only
+      if (ticketType === "developer") {
+        const sold = ticketsByType.filter((t) => t.purchasedAt).length;
+        if (sold + quantity > 25) {
+          return res.status(400).json({
+            message: "The Founding 25 passes are sold out. The price has risen — refresh the tickets page for current pricing."
+          });
+        }
+      }
+
       // For team tickets, require minimum 4 and validate total amount
       if (ticketType === "team" && quantity < 4) {
         return res.status(400).json({ 
@@ -239,13 +268,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
           return res.status(400).json({ message: "Payment not successful" });
         }
         
-        // Update ticket with purchase information
-        const updatedTicket = await storage.updateTicketPayment(
-          ticketId,
-          paymentIntentId
-        );
-        
-        return res.json(updatedTicket);
+        // Record one row per pass sold (never overwrite the base ticket-type row,
+        // or every sale after the first would erase the previous buyer).
+        const all = await storage.getAllTickets();
+        if (all.some((t) => t.stripePaymentId === paymentIntentId)) {
+          return res.json({ recorded: true, duplicate: true });
+        }
+        const base = all.find((t) => t.id === ticketId) ?? all.find((t) => t.type === paymentIntent.metadata.ticketType);
+        if (!base) {
+          return res.status(404).json({ message: "Ticket type not found" });
+        }
+        const quantity = Math.max(1, parseInt(paymentIntent.metadata.quantity || "1", 10) || 1);
+        const purchaserInfo = {
+          name: paymentIntent.metadata.name || "",
+          email: paymentIntent.metadata.email || ""
+        };
+        for (let i = 0; i < quantity; i++) {
+          const row = await storage.createTicket({
+            name: base.name,
+            price: base.price,
+            description: base.description,
+            features: base.features,
+            type: base.type,
+            stripePaymentId: paymentIntentId,
+            purchaserName: purchaserInfo.name,
+            purchaserEmail: purchaserInfo.email
+          });
+          await storage.updateTicketPayment(row.id, paymentIntentId, purchaserInfo);
+        }
+        return res.json({ recorded: true, quantity });
       } else {
         // For development without Stripe, just update the ticket
         const updatedTicket = await storage.updateTicketPayment(

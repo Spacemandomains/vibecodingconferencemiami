@@ -25,7 +25,7 @@ export interface IStorage {
   
   createTicket(ticket: InsertTicket): Promise<Ticket>;
   getTicketById(id: number): Promise<Ticket | undefined>;
-  updateTicketPayment(id: number, stripePaymentId: string): Promise<Ticket>;
+  updateTicketPayment(id: number, stripePaymentId: string, purchaserInfo?: { name: string, email: string }): Promise<Ticket>;
   getAllTickets(): Promise<Ticket[]>;
   getTicketsByType(type: string): Promise<Ticket[]>;
   
@@ -73,7 +73,7 @@ export class MemStorage {
       name: "Founding Builder Pass",
       price: 79900, // $799.00 in cents
       description: "Full conference access",
-      features: ["All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
+      features: ["Guaranteed Demo Day slot (Feb 6)", "All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
       type: "developer"
     };
     
@@ -146,15 +146,17 @@ export class MemStorage {
     return this.tickets.get(id);
   }
 
-  async updateTicketPayment(id: number, stripePaymentId: string): Promise<Ticket> {
+  async updateTicketPayment(id: number, stripePaymentId: string, purchaserInfo?: { name: string, email: string }): Promise<Ticket> {
     const ticket = this.tickets.get(id);
     if (!ticket) {
       throw new Error(`Ticket with id ${id} not found`);
     }
-    
-    const updatedTicket: Ticket = { 
-      ...ticket, 
+
+    const updatedTicket: Ticket = {
+      ...ticket,
       stripePaymentId,
+      purchaserName: purchaserInfo?.name ?? ticket.purchaserName,
+      purchaserEmail: purchaserInfo?.email ?? ticket.purchaserEmail,
       purchasedAt: new Date()
     };
     
@@ -287,12 +289,13 @@ export class DatabaseStorage implements IStorage {
     return result;
   }
 
-  async updateTicketPayment(id: number, stripePaymentId: string): Promise<Ticket> {
+  async updateTicketPayment(id: number, stripePaymentId: string, purchaserInfo?: { name: string, email: string }): Promise<Ticket> {
     const [result] = await db
       .update(tickets)
-      .set({ 
-        stripePaymentId, 
-        purchasedAt: new Date() 
+      .set({
+        stripePaymentId,
+        ...(purchaserInfo ? { purchaserName: purchaserInfo.name, purchaserEmail: purchaserInfo.email } : {}),
+        purchasedAt: new Date()
       })
       .where(eq(tickets.id, id))
       .returning();
@@ -438,7 +441,7 @@ async function initializeDatabase() {
         name: "Founding Builder Pass",
         price: 79900, // $799.00 in cents
         description: "Full conference access",
-        features: ["All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
+        features: ["Guaranteed Demo Day slot (Feb 6)", "All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
         type: "developer"
       },
       {

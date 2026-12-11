@@ -58,7 +58,10 @@ const TicketCard = ({
           <span className="block text-sm text-gray-400 mt-1">Early bird pricing</span>
         </div>
         <ul className="space-y-3 mb-8">
-          {ticket.features.map((feature, index) => (
+          {(ticket.type === 'developer' && !ticket.features.some((f) => f.includes('Demo Day'))
+            ? ["Guaranteed Demo Day slot (Feb 6)", ...ticket.features]
+            : ticket.features
+          ).map((feature, index) => (
             <li key={index} className="flex items-start">
               <Check className="h-5 w-5 mr-2 text-[#4AE290]" />
               <span className="text-white">{feature}</span>

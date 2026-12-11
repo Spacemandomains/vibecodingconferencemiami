@@ -108,10 +108,10 @@ export const TicketsSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="font-heading font-bold text-4xl mb-4">Secure Your Tickets Early</h2>
+          <h2 className="font-heading font-bold text-4xl mb-4">Founding 25 — Early Tickets Open</h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="max-w-2xl mx-auto text-gray-300">
-            Limited early-bird tickets available at special pricing.
+            The first 25 Founding Builder passes are $799 with a guaranteed Demo Day slot. Price rises after 25 are sold or December 18, 2026 — whichever comes first.
           </p>
         </motion.div>
         

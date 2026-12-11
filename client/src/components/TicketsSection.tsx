@@ -114,7 +114,7 @@ export const TicketsSection = () => {
           <h2 className="font-heading font-bold text-4xl mb-4">Founding 25 — Early Tickets Open</h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="max-w-2xl mx-auto text-gray-300">
-            The first 25 Founding Builder passes are $799 with a guaranteed Demo Day slot. Price rises after 25 are sold or December 18, 2026 — whichever comes first.
+            The first 25 Founding Builder passes are $799 with a guaranteed Demo Day slot — plus a domain name (up to $50 value) and 1 year of branded email from Back to the Domain, included with your pass. Price rises after 25 are sold or December 18, 2026 — whichever comes first.
           </p>
         </motion.div>
         

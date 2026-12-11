@@ -32,7 +32,9 @@ export const Footer = () => {
               </span>
             </div>
             <p className="text-gray-400 mb-4">
-              The most vibrant coding conference of 2027, bringing together developers, designers, and tech leaders in Houston, TX.
+              The most vibrant coding conference of 2027, bringing together developers, designers, and tech leaders in Houston, TX.</p>
+            <p className="text-gray-400 mb-4">
+              Sponsored by <a href="https://backtothedomain.store/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Back to the Domain</a> — every Founding Builder pass includes a domain name (up to $50 value) and 1 year of branded email.
             </p>
             <div className="flex space-x-4">
               <FooterLink href="https://x.com/FounderWilfred">

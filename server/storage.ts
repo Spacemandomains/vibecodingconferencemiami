@@ -18,6 +18,35 @@ import {
 import { db } from "./db";
 import { eq } from "drizzle-orm";
 
+
+// Canonical ticket types (Dec 18, 2026): Founding 25 $799 window closed Dec 18
+// (0 sold). Standard Conference Pass is $999 and includes x402 Agent Template
+// Pro ($299 value); VIP $1,299 includes it via all Standard pass benefits;
+// group Developer Pass $599 does not include Template Pro.
+const CANONICAL_TICKETS: InsertTicket[] = [
+  {
+    name: "Standard Conference Pass",
+    price: 99900, // $999.00 in cents
+    description: "Full conference access — includes x402 Agent Template Pro ($299 value)",
+    features: ["x402 Agent Template Pro included ($299 value)", "Guaranteed Demo Day slot (Feb 6)", "All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
+    type: "developer"
+  },
+  {
+    name: "VIP Pass",
+    price: 129900, // $1,299.00 in cents
+    description: "Premium experience — includes x402 Agent Template Pro ($299 value)",
+    features: ["All Standard Conference Pass benefits — including x402 Agent Template Pro ($299 value)", "VIP lounge access", "Exclusive speaker dinner", "Houston VIP dinner cruise", "Premium swag box"],
+    type: "vip"
+  },
+  {
+    name: "Developer Pass",
+    price: 59900, // $599.00 in cents
+    description: "Group discount (4+ people) — x402 Agent Template Pro not included",
+    features: ["All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party", "Private team meeting room (2 hours)", "Team photo opportunity", "Group activities discount"],
+    type: "team"
+  }
+];
+
 export interface IStorage {
   createWaitlistRegistration(registration: InsertWaitlistRegistration): Promise<WaitlistRegistration>;
   getAllWaitlistRegistrations(): Promise<WaitlistRegistration[]>;
@@ -69,33 +98,7 @@ export class MemStorage {
   }
 
   private initializeTickets() {
-    const developerTicket: InsertTicket = {
-      name: "Founding Builder Pass",
-      price: 79900, // $799.00 in cents
-      description: "Full conference access",
-      features: ["Guaranteed Demo Day slot (Feb 6)", "All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
-      type: "developer"
-    };
-    
-    const vipTicket: InsertTicket = {
-      name: "VIP Pass",
-      price: 129900, // $1,299.00 in cents
-      description: "Premium experience",
-      features: ["All Founding Builder Pass benefits", "VIP lounge access", "Exclusive speaker dinner", "Houston VIP dinner cruise", "Premium swag box"],
-      type: "vip"
-    };
-    
-    const teamTicket: InsertTicket = {
-      name: "Developer Pass",
-      price: 59900, // $599.00 in cents
-      description: "Group discount (4+ people)",
-      features: ["All Founding Builder Pass benefits", "Private team meeting room (2 hours)", "Team photo opportunity", "Group activities discount"],
-      type: "team"
-    };
-    
-    this.createTicket(developerTicket);
-    this.createTicket(vipTicket);
-    this.createTicket(teamTicket);
+    for (const ticket of CANONICAL_TICKETS) this.createTicket(ticket);
   }
 
   async createWaitlistRegistration(registration: InsertWaitlistRegistration): Promise<WaitlistRegistration> {
@@ -430,35 +433,40 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-// Initialize the database with default ticket and merchandise data
+// Initialize the database with default ticket and merchandise data.
+// Tickets are UPSERTED, not seed-only-when-empty: every unpurchased base row
+// is brought to the canonical name/price/features above (so a price change
+// like Founding $799 -> Standard $999 reaches the live DB), a base row is
+// inserted when a type has no unpurchased row, and purchased rows are never
+// touched (they are the historical record of what a buyer paid).
 async function initializeDatabase() {
-  // Check if we already have tickets
   const existingTickets = await db.select().from(tickets);
-  if (existingTickets.length === 0) {
-    // Add default tickets
-    await db.insert(tickets).values([
-      {
-        name: "Founding Builder Pass",
-        price: 79900, // $799.00 in cents
-        description: "Full conference access",
-        features: ["Guaranteed Demo Day slot (Feb 6)", "All talks and workshops", "Conference swag box", "Lunch and refreshments", "Opening night party"],
-        type: "developer"
-      },
-      {
-        name: "VIP Pass",
-        price: 129900, // $1,299.00 in cents
-        description: "Premium experience",
-        features: ["All Founding Builder Pass benefits", "VIP lounge access", "Exclusive speaker dinner", "Houston VIP dinner cruise", "Premium swag box"],
-        type: "vip"
-      },
-      {
-        name: "Developer Pass",
-        price: 59900, // $599.00 in cents
-        description: "Group discount (4+ people)",
-        features: ["All Founding Builder Pass benefits", "Private team meeting room (2 hours)", "Team photo opportunity", "Group activities discount"],
-        type: "team"
+  for (const canonical of CANONICAL_TICKETS) {
+    const baseRows = existingTickets.filter(
+      (t) => t.type === canonical.type && !t.purchasedAt
+    );
+    if (baseRows.length === 0) {
+      await db.insert(tickets).values(canonical);
+    } else {
+      for (const row of baseRows) {
+        if (
+          row.name !== canonical.name ||
+          row.price !== canonical.price ||
+          row.description !== canonical.description ||
+          JSON.stringify(row.features) !== JSON.stringify(canonical.features)
+        ) {
+          await db
+            .update(tickets)
+            .set({
+              name: canonical.name,
+              price: canonical.price,
+              description: canonical.description,
+              features: canonical.features,
+            })
+            .where(eq(tickets.id, row.id));
+        }
       }
-    ]);
+    }
   }
 
   // Check if we already have merchandise

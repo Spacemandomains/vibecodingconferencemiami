@@ -108,16 +108,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Founding 25: how many Founding Builder passes have actually sold (count only)
-  app.get("/api/tickets/founding-count", async (_req, res) => {
-    try {
-      const all = await storage.getAllTickets();
-      const sold = all.filter((t) => t.type === "developer" && t.purchasedAt).length;
-      res.json({ sold, cap: 25, remaining: Math.max(0, 25 - sold) });
-    } catch (error) {
-      res.status(500).json({ message: "Error counting founding tickets" });
-    }
-  });
 
   // Register for waitlist
   app.post("/api/register-waitlist", async (req, res) => {
@@ -191,16 +181,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       const ticket = ticketsByType.find((t) => !t.purchasedAt) ?? ticketsByType[0];
-
-      // Founding 25 cap: first 25 Founding Builder passes only
-      if (ticketType === "developer") {
-        const sold = ticketsByType.filter((t) => t.purchasedAt).length;
-        if (sold + quantity > 25) {
-          return res.status(400).json({
-            message: "The Founding 25 passes are sold out. The price has risen — refresh the tickets page for current pricing."
-          });
-        }
-      }
 
       // For team tickets, require minimum 4 and validate total amount
       if (ticketType === "team" && quantity < 4) {

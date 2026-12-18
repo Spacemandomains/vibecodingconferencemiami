@@ -19,38 +19,36 @@ export default function PricingDetails() {
           <section className="mb-10">
             <h2 className="text-2xl font-semibold mb-4 text-primary">Ticket Pricing</h2>
             <p className="mb-4">
-              All prices shown are in USD and are subject to change. Early bird pricing 
-              offers a 25% discount off regular pricing and is available until December 31, 2025 
-              or until supplies last.
+              All prices shown are in USD and are subject to change. The $999 Standard
+              Conference Pass includes x402 Agent Template Pro ($299 value); the Founding
+              $799 window closed Dec 18, 2026. VIP ($1,299) includes Template Pro through
+              all Standard pass benefits. The $599 group Developer Pass does not include
+              Template Pro.
             </p>
             <div className="overflow-x-auto mb-6">
               <table className="w-full border-collapse mb-6">
                 <thead>
                   <tr className="border-b border-gray-700">
                     <th className="text-left py-3 px-4">Ticket Type</th>
-                    <th className="text-left py-3 px-4">Early Bird</th>
-                    <th className="text-left py-3 px-4">Regular</th>
-                    <th className="text-left py-3 px-4">Late Registration</th>
+                    <th className="text-left py-3 px-4">Price</th>
+                    <th className="text-left py-3 px-4">x402 Agent Template Pro ($299 value)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr className="border-b border-gray-700">
-                    <td className="py-3 px-4">Founding Builder Pass</td>
-                    <td className="py-3 px-4">$799</td>
+                    <td className="py-3 px-4">Standard Conference Pass</td>
                     <td className="py-3 px-4">$999</td>
-                    <td className="py-3 px-4">$1,199</td>
+                    <td className="py-3 px-4">Included</td>
                   </tr>
                   <tr className="border-b border-gray-700">
                     <td className="py-3 px-4">VIP Pass</td>
                     <td className="py-3 px-4">$1,299</td>
-                    <td className="py-3 px-4">$1,599</td>
-                    <td className="py-3 px-4">$1,899</td>
+                    <td className="py-3 px-4">Included (all Standard pass benefits)</td>
                   </tr>
                   <tr className="border-b border-gray-700">
                     <td className="py-3 px-4">Developer Pass (per person, 4+ required)</td>
                     <td className="py-3 px-4">$599</td>
-                    <td className="py-3 px-4">$799</td>
-                    <td className="py-3 px-4">$999</td>
+                    <td className="py-3 px-4">Not included</td>
                   </tr>
                 </tbody>
               </table>
@@ -74,7 +72,7 @@ export default function PricingDetails() {
               
               <div>
                 <h3 className="text-xl font-semibold mb-3 text-primary">No Refunds Under Any Circumstances</h3>
-                <p className="mb-2">All pass types (Founding Builder Pass, VIP Pass, Developer Pass, and promotional tickets) are non-refundable.</p>
+                <p className="mb-2">All pass types (Standard Conference Pass, VIP Pass, Developer Pass, and promotional tickets) are non-refundable.</p>
                 <p>By purchasing a ticket, you acknowledge that:</p>
                 <ul className="list-disc pl-5 space-y-1 mt-2">
                   <li>You have read and agreed to this no-refund policy before completing your purchase.</li>
@@ -145,7 +143,7 @@ export default function PricingDetails() {
             </p>
             <ul className="list-disc pl-5 space-y-2">
               <li>
-                <strong>Teams of 4-9:</strong> Standard Developer Pass pricing applies ($599 per person during early bird).
+                <strong>Teams of 4-9:</strong> Developer Pass pricing applies ($599 per person; x402 Agent Template Pro not included).
               </li>
               <li>
                 <strong>Teams of 10-19:</strong> Additional 10% discount off Developer Pass pricing.
@@ -171,7 +169,7 @@ export default function PricingDetails() {
                 VIP Passes include exclusive access to the VIP lounge, speaker dinner, and Houston VIP dinner cruise.
               </li>
               <li>
-                Founding Builder Pass and Developer Pass include the standard conference swag box.
+                Standard Conference Pass and Developer Pass include the standard conference swag box. The Standard Conference Pass and VIP Pass include x402 Agent Template Pro ($299 value); the group Developer Pass does not.
               </li>
               <li>
                 VIP Passes include the premium conference swag box with additional exclusive items.

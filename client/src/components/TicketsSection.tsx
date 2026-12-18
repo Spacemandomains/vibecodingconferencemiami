@@ -25,7 +25,6 @@ const TicketCard = ({
 }) => {
   // Format price from cents to dollars
   const formattedPrice = `$${(ticket.price / 100).toFixed(2)}`;
-  const originalPrice = `$${((ticket.price * 1.25) / 100).toFixed(2)}`;
   
   return (
     <motion.div 
@@ -54,8 +53,11 @@ const TicketCard = ({
       <div className="p-6">
         <div className="mb-6">
           <span className="text-4xl font-bold text-white">{formattedPrice}</span>
-          <span className="text-gray-400 line-through ml-2">{originalPrice}</span>
-          <span className="block text-sm text-gray-400 mt-1">Early bird pricing</span>
+          <span className="block text-sm text-gray-400 mt-1">
+            {ticket.type === 'team'
+              ? 'Group rate (4+ people) — Template Pro not included'
+              : 'Includes x402 Agent Template Pro ($299 value)'}
+          </span>
         </div>
         <ul className="space-y-3 mb-8">
           {(ticket.type === 'developer' && !ticket.features.some((f) => f.includes('Demo Day'))
@@ -111,10 +113,10 @@ export const TicketsSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="font-heading font-bold text-4xl mb-4">Founding 25 — Early Tickets Open</h2>
+          <h2 className="font-heading font-bold text-4xl mb-4">Conference Passes — Feb 3–5, 2027, Houston</h2>
           <div className="w-24 h-1 bg-primary mx-auto mb-6"></div>
           <p className="max-w-2xl mx-auto text-gray-300">
-            The first 25 Founding Builder passes are $799 with a guaranteed Demo Day slot — plus a domain name (up to $50 value) and 1 year of branded email from Back to the Domain, included with your pass. Price rises after 25 are sold or December 18, 2026 — whichever comes first.
+            The $999 Standard Conference Pass includes x402 Agent Template Pro ($299 value) and a guaranteed Demo Day slot (Feb 6) — plus a domain name (up to $50 value) and 1 year of branded email from Back to the Domain, included with your pass. The Founding $799 window closed Dec 18, 2026. VIP is $1,299 and includes Template Pro through all Standard pass benefits; the $599 group Developer Pass (4+ people) does not include Template Pro.
           </p>
         </motion.div>
         
